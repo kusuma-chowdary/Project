@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Food Waste Reduction Platform</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f4f9f4}
+header{background:#2c7a7b;color:white;padding:15px;text-align:center}
+nav{display:flex;justify-content:space-around;background:#285e61}
+nav button{flex:1;padding:12px;border:none;background:#285e61;color:white;font-size:15px;cursor:pointer}
+nav button:hover{background:#234e52}
+.page{display:none;padding:20px}
+.active{display:block}
+.card{background:white;padding:20px;margin:15px auto;border-radius:10px;max-width:600px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+h2{color:#2c7a7b}
+form label{display:block;margin:8px 0 4px}
+form input,form textarea{width:100%;padding:8px;margin-bottom:12px;border:1px solid #ccc;border-radius:5px}
+form button{background:#2c7a7b;color:white;border:none;padding:10px 15px;border-radius:5px;cursor:pointer}
+form button:hover{background:#1e4e4f}
+ul{line-height:1.8}
+.log{font-size:14px;color:#333;margin-top:10px}
+</style>
+</head>
+<body>
+<header><h1>Food Waste Reduction Platform</h1></header>
+<nav>
+<button onclick="showPage('admin')">Admin</button>
+<button onclick="showPage('donor')">Donor</button>
+<button onclick="showPage('recipient')">Recipient</button>
+<button onclick="showPage('analyst')">Analyst</button>
+</nav>
+<div id="admin" class="page active">
+<div class="card">
+<h2>Admin Dashboard</h2>
+<ul>
+<li>Manage platform content</li>
+<li>Oversee user interactions</li>
+<li>Ensure data accuracy</li>
+</ul>
+<p class="log">Verified donations: <span id="verifiedDonations">0</span></p>
+</div>
+</div>
+<div id="donor" class="page">
+<div class="card">
+<h2>Food Donor</h2>
+<p>List surplus food and coordinate donations.</p>
+<form onsubmit="addDonation(event)">
+<label>Food Item</label>
+<input type="text" id="donorItem" required>
+<label>Quantity (kg)</label>
+<input type="number" id="donorQty" required>
+<label>Pickup Location</label>
+<textarea id="donorLoc" required></textarea>
+<button type="submit">Submit Donation</button>
+</form>
+<div class="log">
+<h3>Donation History</h3>
+<ul id="donorLog"></ul>
+</div>
+</div>
+</div>
+<div id="recipient" class="page">
+<div class="card">
+<h2>Recipient Organization</h2>
+<p>Request food donations and manage logistics.</p>
+<form onsubmit="addRequest(event)">
+<label>Organization Name</label>
+<input type="text" id="recOrg" required>
+<label>Food Needed</label>
+<input type="text" id="recFood" required>
+<label>Quantity(Kg)</label>
+<input type="number" id="recQty" required>
+<button type="submit">Request Food</button>
+</form>
+<div class="log">
+<h3>Requests Log</h3>
+<ul id="recLog"></ul>
+</div>
+</div>
+</div>
+<div id="analyst" class="page">
+<div class="card">
+<h2>Data Analyst</h2>
+<ul>
+<li>Track food waste trends</li>
+<li>Analyze donation & request data</li>
+<li>Generate reports for efficiency</li>
+</ul>
+<div class="log">
+<h3>Reports</h3>
+<p>Food saved this week: <span id="foodSaved">0</span> kg</p>
+<p>Increase in donations: <b>15%</b></p>
+<p>Meals distributed: <span id="mealsDistributed">0</span></p>
+</div>
+</div>
+</div>
+<script>
+let totalDonations = 0;
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function addDonation(e){
+e.preventDefault();
+let item=document.getElementById("donorItem").value;
+let qty=parseFloat(document.getElementById("donorQty").value);
+let loc=document.getElementById("donorLoc").value;
+let log=document.getElementById("donorLog");
+let li=document.createElement("li");
+li.textContent=${item} (${qty} kg) at ${loc};
+log.appendChild(li);
+totalDonations+=qty;
+document.getElementById("verifiedDonations").textContent=log.children.length;
+document.getElementById("foodSaved").textContent=totalDonations;
+document.getElementById("mealsDistributed").textContent=Math.floor(totalDonations/0.4);
+e.target.reset();
+}
+function addRequest(e){e.preventDefault();let o=document.getElementById("recOrg").value;let f=document.getElementById("recFood").value;let q=document.getElementById("recQty").value;let log=document.getElementById("recLog");let li=document.createElement("li");li.textContent=${o} requested ${q} of ${f};log.appendChild(li);e.target.reset()}
+</script>
+</body>
+</html>
